@@ -1,11 +1,39 @@
-# AI Resume-to-Portfolio Builder & Cloud Deployment Platform
+<p align="center">
+  <img src="assets/logo.png" alt="Portfolio Builder Logo" width="620" />
+</p>
 
-> **An intelligent, client-side web application that parses any candidate's resume (PDF/Text), stitches multi-line bullet points with heuristic precision, and converts credentials into 10 distinct, responsive, production-ready portfolio websites ready for 1-click AWS S3 static hosting.**
+<h2 align="center">Turn Any Resume into a Live Portfolio in Seconds</h2>
+
+<p align="center">
+  <em>Universal Client-Side Resume Extractor • 10 Portfolio Design Systems • 1-Click AWS S3 Cloud Hosting</em>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/AWS-S3_Static_Hosting-FF9900?logo=amazons3&logoColor=white" alt="AWS S3" />
+  <img src="https://img.shields.io/badge/Templates-10_Unique_Styles-6366F1" alt="10 Styles" />
+  <img src="https://img.shields.io/badge/Privacy-100%25_Client--Side-10B981" alt="Private" />
+  <img src="https://img.shields.io/badge/Live_Demo-Active_on_AWS-00f5a0" alt="Live Demo" />
+  <img src="https://img.shields.io/badge/License-MIT-blue" alt="License" />
+</p>
+
+<p align="center">
+  <a href="https://portfolio-builder-2026.s3.us-east-1.amazonaws.com/index.html"><strong>🚀 View Live App on AWS</strong></a> &nbsp;&nbsp;•&nbsp;&nbsp;
+  <a href="#-table-of-contents"><strong>📑 Documentation</strong></a> &nbsp;&nbsp;•&nbsp;&nbsp;
+  <a href="#4-the-10-portfolio-uiux-design-systems"><strong>🎨 10 Portfolio Styles</strong></a>
+</p>
+
+---
+
+## 🔗 Live Links & Demo
+
+- 🚀 **Live Deployed App (AWS S3 Cloud):** [https://portfolio-builder-2026.s3.us-east-1.amazonaws.com/index.html](https://portfolio-builder-2026.s3.us-east-1.amazonaws.com/index.html)
+- 🌐 **S3 Static Website Endpoint (HTTP):** [http://portfolio-builder-2026.s3-website-us-east-1.amazonaws.com](http://portfolio-builder-2026.s3-website-us-east-1.amazonaws.com)
 
 ---
 
 ## 📑 Table of Contents
 
+- [🔗 Live Links & Demo](#-live-links--demo)
 - [1. Project Overview](#1-project-overview)
 - [2. System Architecture](#2-system-architecture)
   - [2.1 End-to-End Application Architecture](#21-end-to-end-application-architecture)

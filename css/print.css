@@ -1,0 +1,131 @@
+@media print {
+  @page {
+    margin: 12mm 15mm;
+    size: A4 portrait;
+  }
+
+  /* Hide interactive UI */
+  .studio-floating-bar,
+  .hero-status-tag,
+  .hero-cta-group,
+  .hero-profile-card,
+  .site-footer,
+  .toast-msg,
+  .modal-overlay,
+  #landingSection {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-family: 'Times New Roman', Times, serif !important;
+    font-size: 10.5pt !important;
+    line-height: 1.35 !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .hero-section {
+    padding: 0 0 10pt 0 !important;
+    border-bottom: 1.5pt solid #000 !important;
+    margin-bottom: 12pt !important;
+  }
+
+  .hero-grid {
+    display: block !important;
+  }
+
+  .hero-title {
+    font-size: 20pt !important;
+    text-align: center !important;
+    color: #000 !important;
+    margin-bottom: 3pt !important;
+  }
+
+  .name-highlight {
+    color: #000 !important;
+    -webkit-text-fill-color: initial !important;
+    background: none !important;
+  }
+
+  .hero-headline {
+    text-align: center !important;
+    font-size: 11pt !important;
+    margin-bottom: 4pt !important;
+    color: #222 !important;
+  }
+
+  .hero-contact-strip {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 12pt !important;
+    margin-bottom: 6pt !important;
+  }
+
+  .contact-pill {
+    border: none !important;
+    padding: 0 !important;
+    background: none !important;
+    font-size: 9.5pt !important;
+    color: #000 !important;
+  }
+
+  .section-wrap {
+    padding: 8pt 0 !important;
+    border-top: none !important;
+  }
+
+  .section-head {
+    text-align: left !important;
+    margin-bottom: 6pt !important;
+    border-bottom: 1pt solid #333 !important;
+  }
+
+  .section-tag {
+    display: none !important;
+  }
+
+  .section-title {
+    font-size: 12pt !important;
+    text-transform: uppercase !important;
+    margin-bottom: 0 !important;
+  }
+
+  .skills-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8pt !important;
+  }
+
+  .skill-category-card {
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  .skill-bar-track {
+    display: none !important;
+  }
+
+  .projects-grid {
+    display: block !important;
+  }
+
+  .project-card {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 0 8pt 0 !important;
+    page-break-inside: avoid;
+  }
+
+  .timeline-stream::before, .timeline-bullet {
+    display: none !important;
+  }
+
+  .timeline-stream {
+    padding-left: 0 !important;
+  }
+}

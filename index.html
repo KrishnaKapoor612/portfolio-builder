@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Resume to Live Portfolio Converter: Upload any resume PDF to extract credentials and choose from 10 distinct portfolio styles.">
+  <title>Resume to Live Portfolio Converter | 10 Portfolio Styles</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/avatar-default.svg">
+
+  <!-- PDF.js & JSZip CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <!-- Google Fonts for Diverse Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/templates.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+
+  <!-- =========================================================================
+       VIEW 1: LANDING & RESUME UPLOADER (INITIAL SCREEN)
+       ========================================================================= -->
+  <section id="landingSection" class="landing-hero">
+    <div class="landing-glow"></div>
+    <div class="landing-content">
+      <div class="product-pill">
+        <span class="pulse-dot"></span>
+        <span>AI Resume-to-Portfolio Builder • 10 Portfolio Styles</span>
+      </div>
+
+      <h1 class="landing-title">
+        Turn Any Resume into a <span class="gradient-text">Live Portfolio</span> in Seconds
+      </h1>
+
+      <p class="landing-subtitle">
+        Drop your resume PDF below. Our client-side parser automatically extracts your skills, experience, projects, and bio—then lets you choose from 10 distinct, responsive portfolio styles.
+      </p>
+
+      <!-- Drag & Drop Zone -->
+      <div class="main-dropzone" id="mainDropzone">
+        <div class="dropzone-icon-wrap">
+          <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+        </div>
+        <h3 class="dropzone-heading">Drop your Resume (PDF) here</h3>
+        <p class="dropzone-caption">Supports .PDF and .TXT resume files • 100% In-Browser Private Extraction</p>
+
+        <div class="dropzone-actions">
+          <button type="button" class="btn-upload" id="browseFilesBtn">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            <span>Browse Resume File (PDF)</span>
+          </button>
+          
+          <button type="button" class="btn-sample" id="trySampleBtn">
+            <span>Try Sample Resume</span>
+          </button>
+        </div>
+
+        <div>
+          <span class="paste-text-link" id="openPasteModalBtn">Or paste resume text manually</span>
+        </div>
+
+        <input type="file" id="pdfFileInput" accept=".pdf,.txt" style="display: none;">
+      </div>
+
+      <!-- Parsing Status Indicator -->
+      <div id="parseStatusLoader" class="parse-status-box">
+        <div class="spinner"></div>
+        <span id="parseStatusText" style="font-weight: 600; font-size: 0.95rem;">Reading resume and extracting intelligence...</span>
+      </div>
+
+      <!-- Feature Perks -->
+      <div class="features-mini-grid">
+        <div class="feature-mini-card">
+          <h4>Smart Resume Parser</h4>
+          <p>Extracts name, contacts, skills, jobs, projects, and education with high precision.</p>
+        </div>
+        <div class="feature-mini-card">
+          <h4>10 Portfolio Styles</h4>
+          <p>Choose from Cleanfolio, DevDark, Luxe, Brutalist, Aurora, Terminal, Popfolio, Swiss, Orbit, Bento.</p>
+        </div>
+        <div class="feature-mini-card">
+          <h4>AWS S3 Deploy Ready</h4>
+          <p>Export a standalone ZIP ready for 1-click hosting on an AWS S3 static website bucket.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       VIEW 2: CHOOSE YOUR PORTFOLIO STYLE (TEMPLATE SELECTION SCREEN)
+       ========================================================================= -->
+  <section id="templateSelectionSection" class="template-selection-section" style="display: none;">
+    <div class="container">
+      <div class="tpl-selection-header">
+        <div class="tpl-selection-pill">
+          <span>Choose Your Portfolio Style</span>
+        </div>
+        <h2 class="tpl-selection-title">Choose Your Portfolio Style</h2>
+        <p class="tpl-selection-sub">Select a design that represents your personality and professional identity.</p>
+      </div>
+
+      <!-- 10 Responsive Template Cards Grid -->
+      <div class="tpl-grid" id="templatesGrid">
+        <!-- Injected via JavaScript from PORTFOLIO_TEMPLATES.list -->
+      </div>
+    </div>
+
+    <!-- Sticky Continue Bar -->
+    <aside class="tpl-continue-bar" id="tplContinueBar">
+      <div class="tpl-continue-left">
+        <span class="tpl-continue-lbl">Selected Style:</span>
+        <span class="tpl-continue-name" id="selectedTemplateBadge">Cleanfolio</span>
+      </div>
+      <button type="button" class="btn-continue-generate" id="continueToPortfolioBtn">
+        Generate Live Portfolio &rarr;
+      </button>
+    </aside>
+  </section>
+
+  <!-- =========================================================================
+       VIEW 3: GENERATED LIVE PORTFOLIO CANVAS
+       ========================================================================= -->
+  <div id="portfolioSection" style="display: none;">
+
+    <!-- Top Sticky Control Bar -->
+    <aside class="studio-floating-bar" id="studioFloatingBar">
+      <div class="container studio-bar-inner">
+        <div class="studio-left-group">
+          <button id="uploadAnotherBtn" class="btn-upload-another" title="Upload a different resume">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            <span>Upload Another</span>
+          </button>
+          <div class="candidate-live-badge">
+            <span class="pulse-dot"></span>
+            <span id="activeStyleIndicator">Style: Cleanfolio</span>
+          </div>
+        </div>
+
+        <div class="studio-right-group">
+          <!-- Change Template Button -->
+          <button id="openTemplateSwitcherBtn" class="btn-studio-action" title="Change Portfolio Style">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            <span>Change Style</span>
+          </button>
+
+          <!-- Edit Profile Button -->
+          <button id="openEditModalBtn" class="btn-studio-action" title="Edit Profile Details">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            <span>Edit Profile</span>
+          </button>
+
+          <!-- Download AWS S3 ZIP -->
+          <button id="exportAwsZipBtn" class="btn-studio-action btn-studio-aws" title="Download standalone website ZIP for AWS S3">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>Download Website (ZIP for AWS)</span>
+          </button>
+
+          <!-- Download PDF -->
+          <button id="printResumeBtn" class="btn-studio-action" title="Print or Save as PDF">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>PDF</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Dark/Light Mode">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Dynamic Portfolio Container (Injected by PORTFOLIO_TEMPLATES.render) -->
+    <main id="portfolioRenderArea">
+      <!-- Active template HTML will be injected here -->
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 1: PASTE RESUME TEXT
+       ========================================================================= -->
+  <div id="pasteModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button id="closePasteModalBtn" class="modal-close-btn">&times;</button>
+      <h3 style="font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 8px;">Paste Resume Text</h3>
+      <p style="color: var(--text-secondary); font-size: 0.86rem; margin-bottom: 16px;">
+        Copy and paste text directly from your resume document.
+      </p>
+      <textarea id="pasteResumeText" class="form-control" rows="10" placeholder="Paste your resume content here..."></textarea>
+      <div style="display: flex; justify-content: flex-end; margin-top: 14px;">
+        <button id="parsePastedTextBtn" class="btn-primary">Parse &amp; Select Style</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: TEMPLATE PREVIEW MODAL
+       ========================================================================= -->
+  <div id="templatePreviewModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-content preview-modal-dialog">
+      <div class="preview-modal-header">
+        <div>
+          <h3 id="previewModalTitle" style="font-family: var(--font-display); font-size: 1.25rem;">Template Preview</h3>
+          <span id="previewModalCategory" style="font-size: 0.76rem; color: var(--color-primary); font-weight: 600;">Category</span>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <button type="button" class="btn-primary" id="selectFromPreviewBtn">Select This Style</button>
+          <button id="closePreviewModalBtn" class="modal-close-btn" style="position: static;">&times;</button>
+        </div>
+      </div>
+      <div class="preview-modal-body" id="previewModalBody">
+        <!-- Rendered template preview injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: COMPREHENSIVE PROFILE EDIT STUDIO
+       ========================================================================= -->
+  <div id="editModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-content studio-modal-dialog">
+      <div class="studio-modal-header">
+        <button id="closeEditModalBtn" class="modal-close-btn">&times;</button>
+        <h3 style="font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 4px;">Edit Profile Details</h3>
+        <p style="color: var(--text-secondary); font-size: 0.84rem;">
+          Update your professional credentials. Changes will reflect across all 10 portfolio styles instantly.
+        </p>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="studio-modal-tabs">
+        <button type="button" class="studio-tab-btn active" data-tab="tab-personal">Personal &amp; Contact</button>
+        <button type="button" class="studio-tab-btn" data-tab="tab-socials">Social Links</button>
+        <button type="button" class="studio-tab-btn" data-tab="tab-skills">Skills</button>
+        <button type="button" class="studio-tab-btn" data-tab="tab-projects">Projects</button>
+        <button type="button" class="studio-tab-btn" data-tab="tab-experience">Experience &amp; Education</button>
+      </div>
+
+      <form id="editProfileForm" style="display: flex; flex-direction: column; flex: 1; overflow: hidden;">
+        <div class="studio-modal-body">
+
+          <!-- TAB 1: PERSONAL & CONTACT -->
+          <div class="studio-tab-pane active" id="tab-personal">
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;">
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="editName" class="form-control" required placeholder="e.g. Krishna Kapoor">
+              </div>
+              <div class="form-group">
+                <label>Professional Headline *</label>
+                <input type="text" id="editHeadline" class="form-control" required placeholder="e.g. Software & Data Professional">
+              </div>
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label>About Me / Bio *</label>
+                <textarea id="editBio" class="form-control" rows="3" required placeholder="A concise summary of your professional expertise..."></textarea>
+              </div>
+              <div class="form-group">
+                <label>Email *</label>
+                <input type="email" id="editEmail" class="form-control" required placeholder="e.g. candidate@example.com">
+              </div>
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="text" id="editPhone" class="form-control" placeholder="e.g. +91-9896939049">
+              </div>
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label>Location</label>
+                <input type="text" id="editLocation" class="form-control" placeholder="e.g. Patiala, Punjab, India">
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: SOCIAL LINKS -->
+          <div class="studio-tab-pane" id="tab-socials">
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="form-group">
+                <label>GitHub Profile URL</label>
+                <input type="url" id="editSocialGithub" class="form-control" placeholder="https://github.com/username">
+              </div>
+              <div class="form-group">
+                <label>LinkedIn Profile URL</label>
+                <input type="url" id="editSocialLinkedin" class="form-control" placeholder="https://linkedin.com/in/username">
+              </div>
+              <div class="form-group">
+                <label>LeetCode URL</label>
+                <input type="url" id="editSocialLeetcode" class="form-control" placeholder="https://leetcode.com/username">
+              </div>
+              <div class="form-group">
+                <label>Personal Website / Blog URL</label>
+                <input type="url" id="editSocialWebsite" class="form-control" placeholder="https://mywebsite.com">
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: SKILLS -->
+          <div class="studio-tab-pane" id="tab-skills">
+            <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 14px;">
+              Manage your technical competencies. Enter skills separated by commas under each category.
+            </p>
+            <div id="skillsEditorContainer">
+              <!-- Dynamically rendered category rows -->
+            </div>
+            <button type="button" class="btn-add-repeater" id="btnAddSkillCategory">
+              + Add Skill Category
+            </button>
+          </div>
+
+          <!-- TAB 4: PROJECTS -->
+          <div class="studio-tab-pane" id="tab-projects">
+            <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 14px;">
+              Add or refine your technical projects. Enter bullet points separated by new lines.
+            </p>
+            <div id="projectsEditorContainer">
+              <!-- Dynamically populated repeatable project cards -->
+            </div>
+            <button type="button" class="btn-add-repeater" id="btnAddProject">
+              + Add New Project
+            </button>
+          </div>
+
+          <!-- TAB 5: EXPERIENCE & EDUCATION -->
+          <div class="studio-tab-pane" id="tab-experience">
+            <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; color: var(--color-primary);">Work Experience &amp; Leadership</h4>
+            <div id="experienceEditorContainer">
+              <!-- Dynamically populated experience items -->
+            </div>
+            <button type="button" class="btn-add-repeater" id="btnAddExperience" style="margin-bottom: 24px;">
+              + Add Experience Role
+            </button>
+
+            <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; color: var(--color-primary);">Education Credentials</h4>
+            <div id="educationEditorContainer">
+              <!-- Dynamically populated education items -->
+            </div>
+            <button type="button" class="btn-add-repeater" id="btnAddEducation">
+              + Add Education Record
+            </button>
+          </div>
+        </div>
+
+        <!-- Studio Modal Footer -->
+        <div class="studio-modal-footer">
+          <button type="button" class="btn-cancel" id="cancelEditModalBtn">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastMsg" class="toast-msg">Notification</div>
+
+  <!-- Scripts -->
+  <script src="js/parser.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/exporter.js"></script>
+  <script src="js/sample-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

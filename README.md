@@ -10,6 +10,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/AWS-S3_Static_Hosting-FF9900?logo=amazons3&logoColor=white" alt="AWS S3" />
+  <img src="https://img.shields.io/badge/AWS-CloudFront_CDN-8C4FFF?logo=amazoncloudfront&logoColor=white" alt="AWS CloudFront" />
   <img src="https://img.shields.io/badge/Templates-10_Unique_Styles-6366F1" alt="10 Styles" />
   <img src="https://img.shields.io/badge/Privacy-100%25_Client--Side-10B981" alt="Private" />
   <img src="https://img.shields.io/badge/Live_Demo-Active_on_AWS-00f5a0" alt="Live Demo" />
@@ -17,7 +18,8 @@
 </p>
 
 <p align="center">
-  <a href="https://portfolio-builder-2026.s3.us-east-1.amazonaws.com/index.html"><strong>🚀 View Live App on AWS</strong></a> &nbsp;&nbsp;•&nbsp;&nbsp;
+  <a href="https://d1drfvvtwkpz1z.cloudfront.net/index.html"><strong>⚡ View High-Speed CloudFront CDN</strong></a> &nbsp;&nbsp;•&nbsp;&nbsp;
+  <a href="https://portfolio-builder-2026.s3.us-east-1.amazonaws.com/index.html"><strong>🚀 View S3 Direct App</strong></a> &nbsp;&nbsp;•&nbsp;&nbsp;
   <a href="#-table-of-contents"><strong>📑 Documentation</strong></a> &nbsp;&nbsp;•&nbsp;&nbsp;
   <a href="#4-the-10-portfolio-uiux-design-systems"><strong>🎨 10 Portfolio Styles</strong></a>
 </p>
@@ -26,6 +28,7 @@
 
 ## 🔗 Live Links & Demo
 
+- ⚡ **High-Speed CDN Endpoint (AWS CloudFront HTTPS):** [https://d1drfvvtwkpz1z.cloudfront.net/index.html](https://d1drfvvtwkpz1z.cloudfront.net/index.html)
 - 🚀 **Live Deployed App (AWS S3 Cloud):** [https://portfolio-builder-2026.s3.us-east-1.amazonaws.com/index.html](https://portfolio-builder-2026.s3.us-east-1.amazonaws.com/index.html)
 - 🌐 **S3 Static Website Endpoint (HTTP):** [http://portfolio-builder-2026.s3-website-us-east-1.amazonaws.com](http://portfolio-builder-2026.s3-website-us-east-1.amazonaws.com)
 
@@ -202,6 +205,13 @@ The user's resume data rendered in the selected template with interactive naviga
 
 ---
 
+### 3.4 Step 4: AWS CloudFront CDN Distribution (Global Edge Acceleration)
+The application is accelerated globally via an Amazon CloudFront distribution (`d1drfvvtwkpz1z.cloudfront.net`), delivering sub-50ms static asset response times, automatic HTTPS encryption, and edge caching across worldwide PoPs (Points of Presence).
+
+![Step 4: AWS CloudFront CDN Distribution](assets/screenshots/06-aws-cloudfront-cdn.png)
+
+---
+
 ## 4. The 10 Portfolio UI/UX Design Systems
 
 All 10 templates accept the identical resume profile data schema while providing completely distinct styling:
@@ -273,6 +283,21 @@ Access your portfolio via the generated S3 Website Endpoint!
 
 ---
 
+### 6.1 Amazon CloudFront CDN Distribution (Global Edge Caching)
+
+To provide global low-latency access, SSL/TLS HTTPS termination, and edge caching across worldwide PoPs (Points of Presence), an Amazon CloudFront distribution is deployed in front of the S3 static website hosting bucket:
+
+- **Distribution Name:** `portfolio-builder-cdn`
+- **Distribution ID:** `E25VQNPU1QN057`
+- **Distribution Domain Name:** `d1drfvvtwkpz1z.cloudfront.net`
+- **Origin:** AWS S3 Portfolio Static Hosting (`portfolio-builder-2026.s3.us-east-1.amazonaws.com`)
+- **Price Class:** Use all edge locations (best performance)
+- **Supported HTTP Protocols:** HTTP/2, HTTP/1.1, HTTP/1.0
+- **Security & Encryption:** Automated AWS SSL/TLS Certificate with HTTPS enforcement
+- **Live CDN URL:** [https://d1drfvvtwkpz1z.cloudfront.net/index.html](https://d1drfvvtwkpz1z.cloudfront.net/index.html)
+
+---
+
 ## 7. Local Development & Setup
 
 ### Prerequisites
@@ -311,7 +336,8 @@ static-resume-cloud/
 │       ├── 02-template-selection-top.png
 │       ├── 03-template-selection-bottom.png
 │       ├── 04-live-portfolio-brutalist-top.png
-│       └── 05-live-portfolio-brutalist-bottom.png
+│       ├── 05-live-portfolio-brutalist-bottom.png
+│       └── 06-aws-cloudfront-cdn.png
 ├── css/
 │   ├── style.css               # Core design system & application layout
 │   ├── templates.css           # Complete CSS for all 10 portfolio design systems
